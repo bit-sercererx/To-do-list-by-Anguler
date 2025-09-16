@@ -1,0 +1,51 @@
+<!-- Input to add new task -->
+<input pInputText type="text" class="w-20rem h-2rem" [(ngModel)]="title" />
+<p-button label="Add" (click)="addTask()" />
+
+<div class="mt-3">
+  @for (task of tasks; track task.id) {
+    @if (isEditing ) {
+      <input
+      [(ngModel)]="titleEdit"
+        type="text"
+        class="w-20rem h-2rem"
+      />
+      <p-button label="Save" severity="success" (click)="saveTask()" />
+      <p-button label="Cancel" severity="secondary" (click)="cancelEdit()" />
+    } @else {
+      <p-toolbar class="my-2 flex flex-wrap gap-2 align-items-center justify-content-between">
+        <div>
+          <p>
+            {{ task.title }}
+            @if (task.isCompleted) {
+              <span class="text-green-500"> - Completed</span>
+            }
+          </p>
+        </div>
+
+        <div>
+          <p-button
+            (click)="deleteTask(task.id)"
+            variant="text"
+            severity="danger"
+            icon="pi pi-trash"
+          />
+
+          <p-button
+            (click)="startEdit(task)"
+            variant="text"
+            severity="info"
+            icon="pi pi-pencil"
+          />
+
+          <p-button
+            (click)="toggleCompletion(task.id)"
+            variant="text"
+            severity="success"
+            [icon]="!task.isCompleted ? 'pi pi-check' : 'pi pi-times'"
+          />
+        </div>
+      </p-toolbar>
+    }
+  }
+</div>
